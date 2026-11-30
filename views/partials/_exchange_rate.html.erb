@@ -1,0 +1,14 @@
+<%# USD rate the bank buys at (what a sold dollar brings). Locals: rate — ExchangeRate::Quote (green: dollar up since yesterday, red: down),
+    :unknown (grey icon only: not fetched yet, failing or stale), nil = EXCHANGE_RATE off, nothing is shown %>
+<%- if rate -%>
+  <%- tone = rate == :unknown ? :unknown : rate.trend -%>
+  <span class="fx <%= tone %>">
+    <svg viewBox="0 0 24 24" role="img" aria-label="USD rate<%= ': unavailable' if tone == :unknown %>">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M14.8 8.6a3 3 0 0 0-2.8-1.6c-1.8 0-3 1-3 2.3 0 3 6 1.6 6 4.6 0 1.4-1.3 2.3-3 2.3a3.2 3.2 0 0 1-3-1.7M12 5.5V7M12 16.2v1.5"/>
+    </svg>
+    <%- unless tone == :unknown -%>
+      <strong><%= format('%.2f', rate.buy) %></strong>
+    <%- end -%>
+  </span>
+<%- end -%>

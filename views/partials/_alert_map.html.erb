@@ -1,0 +1,16 @@
+<%# alerts.in.ua map cropped to Cherkasy oblast, during a yellow or red alert.
+    alerts.in.ua has no URL option to zoom to a region, so the kiosk map is rendered in a fixed 760×1800 frame
+    and the frame is scaled and shifted so the oblast is in the middle. The map fits the frame's width and is
+    centred in its height; in that frame Cherkasy oblast spans x 318–452, y 795–905: centre (385, 850).
+    Re-measure if their layout changes.
+    Narrower than 768px on purpose: there alerts.in.ua shows its drone tracks disclaimer (watchMode, needs a tap
+    on "Розумію" that can't be sent into the frame) as a block at the top instead of a modal over the middle.
+    Taller than the map needs on purpose: the block is y 77–326 on desktop, but iOS Safari enlarges its text and
+    it reaches y ~490 (with a 1000px frame that was over the oblast). 1800px moves the oblast down 400px, so the
+    crop (±85px around the centre) stays clear even if the block grows almost 3×.
+    URL: kiosk — no controls, no interaction; showThreats — threat icons; watchMode — live tracks of drones and
+    missiles with direction arrows. Not max: it also adds alert durations to every region. %>
+<section class="card alert-map" role="img" aria-label="Air raid alerts map, Cherkasy oblast">
+  <iframe src="https://alerts.in.ua/?kiosk&amp;darkMode&amp;showThreats&amp;watchMode" aria-hidden="true"
+          loading="lazy" tabindex="-1" referrerpolicy="no-referrer"></iframe>
+</section>

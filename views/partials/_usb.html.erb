@@ -1,0 +1,12 @@
+<%# Light button (the lights run from the stations' USB ports): switches USB on every station that
+    supports it. Locals: state — true (on: green bulb, filled), false (off: red outline bulb),
+    nil = no station supports it, nothing is shown %>
+<%- unless state.nil? -%>
+  <form class="usb-form" method="post" action="/usb/<%= state ? 'off' : 'on' %>">
+    <button class="usb <%= state ? 'on' : 'off' %>" type="submit" aria-label="Light is <%= state ? 'on' : 'off' %>: turn it <%= state ? 'off' : 'on' %>">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="bulb" d="M9 17.5h6M9.8 20.5h4.4M9 17.5c0-2.2-3-3.8-3-7.5a6 6 0 0 1 12 0c0 3.7-3 5.3-3 7.5z"/>
+      </svg>
+    </button>
+  </form>
+<%- end -%>

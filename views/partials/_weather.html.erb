@@ -1,0 +1,7 @@
+<%# Current weather: icon + temperature, blue at 0° and below, orange above 25°. Locals: report (Weather::Report or nil) %>
+<%- if report -%>
+  <span class="weather <%= temperature_tone(report.temp) %>">
+    <%= weather_icon %>
+    <strong><%= temperature(report.temp) %></strong>
+  </span>
+<%- end -%>
